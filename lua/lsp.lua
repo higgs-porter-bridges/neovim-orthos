@@ -59,7 +59,7 @@ vim.lsp.config('lua_ls', {
     }
 })
 
-vim.lsp.enable({ 'lua_ls', 'pylsp', 'csharp_ls', 'ols' })
+vim.lsp.enable({ 'lua_ls', 'pylsp', 'csharp_ls', 'ols', 'nil' })
 
 vim.api.nvim_create_autocmd('BufWritePre', {
   group = vim.api.nvim_create_augroup('NixFormatOnSave', { clear = true }),
