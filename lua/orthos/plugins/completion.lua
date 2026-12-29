@@ -1,0 +1,90 @@
+local function link_blink_fuzzy(plugin_dir)
+  local nix_lib = vim.env.ORTHOS_BLINK_FUZZY_LIB
+  if not nix_lib or nix_lib == "" then
+    return false
+  end
+  return require("orthos.lazy").ensure_native_link(
+    nix_lib,
+    plugin_dir .. "/target/release/libblink_cmp_fuzzy.so"
+  )
+end
+
+return {
+  {
+    "rafamadriz/friendly-snippets",
+    commit = "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
+    pin = true,
+    lazy = true,
+  },
+  {
+    "Saghen/blink.cmp",
+    commit = "78336bc89ee5365633bcf754d93df01678b5c08f", -- v1.10.2
+    pin = true,
+    event = { "InsertEnter", "CmdlineEnter" },
+    dependencies = {
+      "rafamadriz/friendly-snippets",
+    },
+    build = function(plugin)
+      link_blink_fuzzy(plugin.dir)
+    end,
+    config = function(plugin)
+      local has_nix_lib = link_blink_fuzzy(plugin.dir)
+
+      require("blink.cmp").setup({
+        cmdline = {
+          keymap = {
+            preset = "none",
+            ["<C-Space>"] = { "show", "fallback" },
+            ["<C-d>"] = { "scroll_documentation_up", "fallback" },
+            ["<C-e>"] = { "hide", "fallback" },
+            ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+            ["<S-Tab>"] = { "select_prev", "fallback" },
+            ["<Tab>"] = { "select_next", "show", "fallback" },
+          },
+        },
+        completion = {
+          documentation = {
+            auto_show = true,
+            auto_show_delay_ms = 200,
+          },
+          menu = {
+            auto_show = true,
+          },
+        },
+        fuzzy = has_nix_lib and {
+          implementation = "prefer_rust",
+          prebuilt_binaries = {
+            download = false,
+          },
+        } or {
+          implementation = "prefer_rust_with_warning",
+        },
+        keymap = {
+          preset = "none",
+          ["<C-Space>"] = { "show", "fallback" },
+          ["<C-d>"] = { "scroll_documentation_up", "fallback" },
+          ["<C-e>"] = { "hide", "fallback" },
+          ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+          ["<CR>"] = { "accept", "fallback" },
+          ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+          ["<Tab>"] = {
+            "select_next",
+            "snippet_forward",
+            function(cmp)
+              local line, col = unpack(vim.api.nvim_win_get_cursor(0))
+              local has_words_before = col ~= 0
+                and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match("%s") == nil
+              if has_words_before then
+                return cmp.show()
+              end
+            end,
+            "fallback",
+          },
+        },
+        sources = {
+          default = { "lsp", "path", "snippets", "buffer" },
+        },
+      })
+    end,
+  },
+}
