@@ -1,12 +1,21 @@
 local function link_blink_fuzzy(plugin_dir)
-  local nix_lib = vim.env.ORTHOS_BLINK_FUZZY_LIB
-  if not nix_lib or nix_lib == "" then
+  local src = vim.env.ORTHOS_BLINK_FUZZY_LIB
+  if not src or src == "" or not vim.uv.fs_stat(src) then
     return false
   end
-  return require("orthos.lazy").ensure_native_link(
-    nix_lib,
-    plugin_dir .. "/target/release/libblink_cmp_fuzzy.so"
-  )
+
+  local dst = plugin_dir .. "/target/release/libblink_cmp_fuzzy.so"
+  vim.fn.mkdir(vim.fs.dirname(dst), "p")
+
+  local stat = vim.uv.fs_lstat(dst)
+  if stat then
+    if stat.type == "link" and vim.uv.fs_readlink(dst) == src then
+      return true
+    end
+    vim.uv.fs_unlink(dst)
+  end
+
+  return vim.uv.fs_symlink(src, dst) ~= nil
 end
 
 return {
@@ -21,9 +30,7 @@ return {
     commit = "78336bc89ee5365633bcf754d93df01678b5c08f", -- v1.10.2
     pin = true,
     event = { "InsertEnter", "CmdlineEnter" },
-    dependencies = {
-      "rafamadriz/friendly-snippets",
-    },
+    dependencies = { "rafamadriz/friendly-snippets" },
     build = function(plugin)
       link_blink_fuzzy(plugin.dir)
     end,
@@ -47,15 +54,11 @@ return {
             auto_show = true,
             auto_show_delay_ms = 200,
           },
-          menu = {
-            auto_show = true,
-          },
+          menu = { auto_show = true },
         },
         fuzzy = has_nix_lib and {
           implementation = "prefer_rust",
-          prebuilt_binaries = {
-            download = false,
-          },
+          prebuilt_binaries = { download = false },
         } or {
           implementation = "prefer_rust_with_warning",
         },
@@ -72,9 +75,8 @@ return {
             "snippet_forward",
             function(cmp)
               local line, col = unpack(vim.api.nvim_win_get_cursor(0))
-              local has_words_before = col ~= 0
-                and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match("%s") == nil
-              if has_words_before then
+              local prev = vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col)
+              if col ~= 0 and prev:match("%s") == nil then
                 return cmp.show()
               end
             end,

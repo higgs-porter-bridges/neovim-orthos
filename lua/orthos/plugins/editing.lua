@@ -3,7 +3,7 @@ local function should_format_on_save(bufnr)
   if buf_setting ~= nil then
     return buf_setting
   end
-  return vim.g.orthos_format_on_save == true
+  return vim.g.orthos_format_on_save ~= false
 end
 
 return {
@@ -13,76 +13,19 @@ return {
     pin = true,
     event = { "BufReadPost", "BufNewFile", "BufWritePre" },
     cmd = { "ConformInfo" },
+    init = function()
+      vim.g.orthos_format_on_save = true
+    end,
     opts = {
-      default_format_opts = {
-        lsp_format = "fallback",
-      },
+      default_format_opts = { lsp_format = "fallback" },
       format_on_save = function(bufnr)
         if not should_format_on_save(bufnr) then
           return
         end
         return { lsp_format = "fallback", timeout_ms = 500 }
       end,
-      formatters = {
-        ["cabal-fmt"] = {
-          command = "cabal-fmt",
-          args = function(_, ctx)
-            return {
-              "--indent",
-              tostring(vim.bo[ctx.buf].shiftwidth),
-              "--inplace",
-              "$FILENAME",
-            }
-          end,
-          stdin = false,
-        },
-        ruff = {
-          command = "ruff",
-          args = function(_, ctx)
-            local style = vim.bo[ctx.buf].expandtab and "'space'" or "'tab'"
-            return {
-              "format",
-              "--config",
-              "indent-width = " .. vim.bo[ctx.buf].shiftwidth,
-              "--config",
-              "format.indent-style = " .. style,
-              "--force-exclude",
-              "--stdin-filename",
-              "$FILENAME",
-              "-",
-            }
-          end,
-          range_args = function(_, ctx)
-            local style = vim.bo[ctx.buf].expandtab and "'space'" or "'tab'"
-            return {
-              "format",
-              "--config",
-              "indent-width = " .. vim.bo[ctx.buf].shiftwidth,
-              "--config",
-              "format.indent-style = " .. style,
-              "--force-exclude",
-              "--range",
-              string.format(
-                "%d:%d-%d:%d",
-                ctx.range.start[1],
-                ctx.range.start[2] + 1,
-                ctx.range["end"][1],
-                ctx.range["end"][2] + 1
-              ),
-              "--stdin-filename",
-              "$FILENAME",
-              "-",
-            }
-          end,
-          stdin = true,
-        },
-      },
       formatters_by_ft = {
-        cabal = { "cabal-fmt" },
-        haskell = { "ormolu" },
-        lhaskell = { "ormolu" },
-        nix = { "alejandra" },
-        python = { "ruff" },
+        nix = { "nixfmt" },
       },
     },
   },
