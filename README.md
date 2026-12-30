@@ -47,7 +47,7 @@ Import `inputs.neovim-orthos.nixosModules.default`:
     enable = true;
 
     # Optional overrides (all have defaults):
-    # transparent = true;
+    # transparent = false;
     # vimAlias = true;
     # viAlias = false;
     # colors.accent = "#78a9ff";

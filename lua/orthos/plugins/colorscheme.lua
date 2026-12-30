@@ -60,7 +60,7 @@ return {
       local scheme = is_light and "dayfox" or "carbonfox"
 
       require("nightfox").setup({
-        options = { transparent = theme.transparent ~= false },
+        options = { transparent = theme.transparent == true },
         palettes = { [scheme] = build_palette(theme, is_light) },
       })
 

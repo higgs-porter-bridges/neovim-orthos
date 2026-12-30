@@ -58,8 +58,14 @@ function M.apply(theme)
     end
   end
 
+  -- Statusline & command area match the editor background
+  local editor_bg = theme.transparent and "NONE" or (c.bg1 or c.background)
+  hl("StatusLine", { bg = editor_bg, fg = c.fg2 or fg })
+  hl("StatusLineNC", { bg = editor_bg, fg = muted })
+  hl("MsgArea", { bg = editor_bg, fg = fg })
+
   -- Minimal file tree sidebar
-  local tree_bg = theme.transparent and "NONE" or (c.bg0 or c.background)
+  local tree_bg = editor_bg
   hl("NvimTreeNormal", { bg = tree_bg, fg = c.fg2 or fg })
   hl("NvimTreeNormalNC", { bg = tree_bg, fg = c.fg2 or fg })
   hl("NvimTreeEndOfBuffer", { bg = tree_bg, fg = tree_bg })

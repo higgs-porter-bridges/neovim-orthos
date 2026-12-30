@@ -45,7 +45,7 @@ end
 
 local function build_theme(theme)
   local c = theme.colors
-  local bar_bg = theme.transparent and "NONE" or c.bg0
+  local bar_bg = theme.transparent and "NONE" or (c.bg1 or c.background)
   local active = { a = { bg = bar_bg, fg = c.fg2 }, b = { bg = bar_bg, fg = c.fg2 }, c = { bg = bar_bg, fg = c.fg2 } }
   local inactive = { a = { bg = bar_bg, fg = c.muted }, b = { bg = bar_bg, fg = c.muted }, c = { bg = bar_bg, fg = c.muted } }
   return {
@@ -67,7 +67,7 @@ return {
     config = function()
       local theme = require("orthos.theme.palette").get()
       local c = theme.colors
-      local bar_bg = theme.transparent and "NONE" or c.bg0
+      local bar_bg = theme.transparent and "NONE" or (c.bg1 or c.background)
       local pill_bg = c.surface or c.bg2
       local badge_fg = c.bg0 or c.background
       local pad = { left = 1, right = 1 }

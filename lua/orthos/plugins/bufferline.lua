@@ -15,8 +15,8 @@ return {
     config = function()
       local theme = require("orthos.theme.palette").get()
       local c = theme.colors
-      local fill_bg = theme.transparent and "NONE" or c.bg0
-      local tab_bg = theme.transparent and "NONE" or c.bg0
+      local fill_bg = theme.transparent and "NONE" or (c.bg1 or c.background)
+      local tab_bg = theme.transparent and "NONE" or (c.bg1 or c.background)
       local active_bg = c.surface or c.bg2
       local accent = c.accent or c.blue
 

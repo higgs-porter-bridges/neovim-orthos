@@ -77,7 +77,7 @@
             {
               programs.orthos = {
                 enable = true;
-                transparent = false;
+                transparent = true;
                 colors.accent = "#ff00aa";
               };
             }
@@ -164,7 +164,7 @@
             test -x ${standaloneCfg.programs.orthos.finalPackage}/bin/nvim
             test -L ${standaloneCfg.programs.orthos.finalPackage}/bin/vim
             test ! -e ${standaloneCfg.programs.orthos.finalPackage}/bin/vi
-            grep -q '\["transparent"\] = false' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["transparent"\] = true' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
             grep -q '\["accent"\] = "#ff00aa"' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
             touch $out
           '';
