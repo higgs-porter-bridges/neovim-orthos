@@ -1,3 +1,73 @@
+local function apply_ui_highlights(theme)
+  local c = theme.colors or {}
+  local hl = function(group, opts)
+    vim.api.nvim_set_hl(0, group, opts)
+  end
+
+  local menu_bg = c.bg0 or c.background
+  local doc_bg = c.bg0 or c.background
+  local accent = c.accent or c.blue
+  local on_accent = c.bg0 or c.background
+  local fg = c.fg1 or c.foreground
+  local muted = c.comment or c.muted
+
+  -- Completion menu & docs (flat borderless NvChad-style)
+  hl("BlinkCmpMenu", { bg = menu_bg, fg = fg })
+  hl("BlinkCmpMenuBorder", { bg = menu_bg, fg = menu_bg })
+  hl("BlinkCmpMenuSelection", { bg = accent, fg = on_accent, bold = true })
+  hl("BlinkCmpDoc", { bg = doc_bg, fg = fg })
+  hl("BlinkCmpDocBorder", { bg = doc_bg, fg = doc_bg })
+  hl("BlinkCmpDocSeparator", { bg = doc_bg, fg = c.bg3 or c.border })
+  hl("BlinkCmpLabel", { fg = fg })
+  hl("BlinkCmpLabelMatch", { fg = accent, bold = true })
+  hl("BlinkCmpLabelDetail", { fg = muted })
+  hl("BlinkCmpLabelDescription", { fg = muted })
+  hl("BlinkCmpKind", { fg = muted })
+
+  local kind_colors = {
+    Function = c.blue,
+    Method = c.blue,
+    Constructor = c.blue,
+    Snippet = c.red,
+    Field = c.red,
+    Property = c.red,
+    Variable = c.magenta,
+    Class = c.yellow,
+    Interface = c.yellow,
+    Struct = c.yellow,
+    Module = c.yellow,
+    Keyword = c.fg2 or fg,
+    Operator = c.cyan,
+    Constant = c.orange,
+    Value = c.orange,
+    Enum = c.orange,
+    EnumMember = c.cyan,
+    Text = c.green,
+    File = c.fg2 or fg,
+    Folder = c.blue,
+    Color = c.pink,
+    Reference = c.cyan,
+  }
+  for kind, color in pairs(kind_colors) do
+    if color then
+      hl("BlinkCmpKind" .. kind, { fg = color })
+    end
+  end
+
+  -- Crisp minimal file tree sidebar
+  local tree_bg = theme.transparent and "NONE" or (c.bg0 or c.background)
+  hl("NvimTreeNormal", { bg = tree_bg, fg = c.fg2 or fg })
+  hl("NvimTreeNormalNC", { bg = tree_bg, fg = c.fg2 or fg })
+  hl("NvimTreeEndOfBuffer", { bg = tree_bg, fg = tree_bg })
+  hl("NvimTreeWinSeparator", { bg = tree_bg, fg = c.bg2 or c.border })
+  hl("NvimTreeIndentMarker", { fg = c.bg3 or c.border })
+  hl("NvimTreeCursorLine", { bg = c.bg2 or c.surface })
+  hl("NvimTreeRootFolder", { fg = accent, bold = true })
+  hl("NvimTreeFolderIcon", { fg = accent })
+  hl("NvimTreeFolderName", { fg = fg })
+  hl("NvimTreeOpenedFolderName", { fg = accent, bold = true })
+end
+
 return {
   {
     "EdenEast/nightfox.nvim",
@@ -61,8 +131,16 @@ return {
         },
       })
 
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("orthos_ui_highlights", { clear = true }),
+        callback = function()
+          apply_ui_highlights(theme)
+        end,
+      })
+
       vim.opt.background = is_light and "light" or "dark"
       vim.cmd.colorscheme(scheme)
+      apply_ui_highlights(theme)
     end,
   },
 }

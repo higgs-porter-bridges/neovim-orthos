@@ -38,6 +38,36 @@ return {
       local has_nix_lib = link_blink_fuzzy(plugin.dir)
 
       require("blink.cmp").setup({
+        appearance = {
+          nerd_font_variant = "mono",
+          kind_icons = {
+            Text = "󰉿",
+            Method = "󰆧",
+            Function = "󰆧",
+            Constructor = "",
+            Field = "󰜢",
+            Variable = "󰀫",
+            Class = "󰠱",
+            Interface = "",
+            Module = "",
+            Property = "󰜢",
+            Unit = "󰑭",
+            Value = "󰎠",
+            Enum = "",
+            Keyword = "󰌋",
+            Snippet = "",
+            Color = "󰏘",
+            File = "󰈙",
+            Reference = "󰈇",
+            Folder = "󰉋",
+            EnumMember = "",
+            Constant = "󰏿",
+            Struct = "󰙅",
+            Event = "",
+            Operator = "󰆕",
+            TypeParameter = "󰅲",
+          },
+        },
         cmdline = {
           keymap = {
             preset = "none",
@@ -50,11 +80,29 @@ return {
           },
         },
         completion = {
+          menu = {
+            auto_show = true,
+            border = "none",
+            scrollbar = false,
+            draw = {
+              padding = 1,
+              gap = 2,
+              treesitter = { "lsp" },
+              columns = {
+                { "kind_icon" },
+                { "label", "label_description", gap = 1 },
+                { "kind" },
+              },
+            },
+          },
           documentation = {
             auto_show = true,
-            auto_show_delay_ms = 200,
+            auto_show_delay_ms = 100,
+            window = {
+              border = "none",
+              scrollbar = false,
+            },
           },
-          menu = { auto_show = true },
         },
         fuzzy = has_nix_lib and {
           implementation = "prefer_rust",
