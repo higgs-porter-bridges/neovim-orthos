@@ -8,7 +8,7 @@ Pure Lua Neovim configuration managed with [lazy.nvim](https://github.com/folke/
 - **LSP & formatting:** Native Neovim `vim.lsp.config` with `nil` + `nixfmt` (auto-format on save) out of the box via the flake, plus `mason.nvim` / `mason-lspconfig.nvim` with an interactive floating popup (`y`/`n`/dismiss) to install missing LSPs on demand.
 - **Treesitter:** `nvim-treesitter` (`main` branch) with the same interactive floating popup to install missing language parsers on demand instead of pre-bundling them.
 - **Navigation & git:** `nvim-tree.lua` (toggleable left file tree), `oil.nvim`, `fzf-lua` (backed by system `fzf`), `grug-far.nvim`, `gitsigns.nvim`, `diffview.nvim`.
-- **UI & editing:** `nightfox.nvim` (Carbonfox/Dayfox driven by `themix`), `blink.cmp` + `friendly-snippets`, `lualine.nvim`, `bufferline.nvim`, `zen-mode.nvim` + `twilight.nvim`, `rainbow-delimiters.nvim`, `mini.{cursorword,starter,trailspace}`.
+- **UI & editing:** `nightfox.nvim` (Carbonfox/Dayfox driven by `themix`), `blink.cmp` + `friendly-snippets`, `lualine.nvim`, `bufferline.nvim`, `which-key.nvim`, `zen-mode.nvim` + `twilight.nvim`, `todo-comments.nvim`, `rainbow-delimiters.nvim`, `mini.{cursorword,pairs,starter,surround,trailspace}`.
 
 ## Try it
 
