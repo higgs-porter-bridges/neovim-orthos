@@ -40,6 +40,7 @@ function M.setup()
     relativenumber = true,
     shiftwidth = 4,
     showmatch = true,
+    showmode = false,
     signcolumn = "yes",
     smartcase = false,
     smartindent = true,
