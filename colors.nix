@@ -1,7 +1,7 @@
-# Carbonfox from EdenEast/nightfox.nvim (with 2x darker background tones)
+# Pure Carbonfox from EdenEast/nightfox.nvim
 rec {
-  bg0 = "#060606";
-  bg1 = "#0b0b0b";
+  bg0 = "#0c0c0c";
+  bg1 = "#161616";
   bg2 = "#252525";
   bg3 = "#353535";
   bg4 = "#535353";
