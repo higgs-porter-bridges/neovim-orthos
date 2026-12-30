@@ -33,19 +33,69 @@ return {
       { "<leader>flt", "<cmd>FzfLua lsp_typedefs<CR>", desc = "LSP type definitions [fzf]" },
       { "<leader>fld", "<cmd>FzfLua diagnostics_document<CR>", desc = "Diagnostics [fzf]" },
     },
-    opts = {
-      winopts = {
-        height = 0.8,
-        width = 0.8,
-        border = "rounded",
-        preview = { horizontal = "right:55%" },
-      },
-      files = {
-        rg_opts = "--color=never --files --hidden --follow -g '!.git'",
-      },
-      grep = {
-        rg_opts = "--column --line-number --no-heading --color=always --smart-case --hidden -g '!.git'",
-      },
-    },
+    config = function()
+      local theme = require("orthos.theme.palette").get()
+      local bg_color = theme.transparent and "-1" or { "bg", "FzfLuaNormal" }
+
+      require("fzf-lua").setup({
+        "borderless-full",
+        winopts = {
+          height = 0.8,
+          width = 0.8,
+          title_pos = "center",
+          title_flags = false,
+          backdrop = 100,
+          preview = {
+            horizontal = "right:55%",
+            border = "solid",
+            scrollbar = false,
+            title_pos = "center",
+          },
+        },
+        hls = {
+          normal = "FzfLuaNormal",
+          border = "FzfLuaBorder",
+          title = "FzfLuaTitle",
+          preview_normal = "FzfLuaPreviewNormal",
+          preview_border = "FzfLuaPreviewBorder",
+          preview_title = "FzfLuaPreviewTitle",
+        },
+        fzf_opts = {
+          ["--layout"] = "reverse",
+          ["--info"] = "inline-right",
+          ["--prompt"] = "  ",
+          ["--pointer"] = " ",
+          ["--marker"] = " ",
+          ["--no-separator"] = "",
+          ["--no-scrollbar"] = "",
+        },
+        fzf_colors = {
+          ["bg"] = bg_color,
+          ["gutter"] = bg_color,
+          ["fg"] = { "fg", "FzfLuaNormal" },
+          ["bg+"] = { "bg", "FzfLuaSelection" },
+          ["fg+"] = { "fg", "FzfLuaSelection" },
+          ["hl"] = { "fg", "BlinkCmpLabelMatch" },
+          ["hl+"] = { "fg", "BlinkCmpLabelMatch" },
+          ["prompt"] = { "fg", "FzfLuaPrompt" },
+          ["pointer"] = { "fg", "FzfLuaPointer" },
+          ["info"] = { "fg", "FzfLuaInfo" },
+          ["border"] = bg_color,
+        },
+        defaults = {
+          file_icons = true,
+          git_icons = false,
+        },
+        files = {
+          prompt = "  ",
+          cwd_prompt = false,
+          rg_opts = "--color=never --files --hidden --follow -g '!.git'",
+        },
+        grep = {
+          prompt = "  ",
+          rg_opts = "--column --line-number --no-heading --color=always --smart-case --hidden -g '!.git'",
+        },
+      })
+    end,
   },
 }

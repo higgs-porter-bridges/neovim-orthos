@@ -70,6 +70,19 @@ function M.apply(theme)
   hl("NvimTreeFolderIcon", { fg = accent })
   hl("NvimTreeFolderName", { fg = fg })
   hl("NvimTreeOpenedFolderName", { fg = accent, bold = true })
+
+  -- Borderless NvChad-style fzf-lua picker
+  local fzf_bg = theme.transparent and "NONE" or (c.bg0 or c.background)
+  hl("FzfLuaNormal", { bg = fzf_bg, fg = fg })
+  hl("FzfLuaBorder", { bg = fzf_bg, fg = fzf_bg })
+  hl("FzfLuaTitle", { bg = c.red, fg = on_accent, bold = true })
+  hl("FzfLuaPreviewNormal", { bg = fzf_bg, fg = fg })
+  hl("FzfLuaPreviewBorder", { bg = fzf_bg, fg = fzf_bg })
+  hl("FzfLuaPreviewTitle", { bg = c.green, fg = on_accent, bold = true })
+  hl("FzfLuaPrompt", { fg = c.red })
+  hl("FzfLuaSelection", { bg = c.surface or c.bg2, fg = c.fg0 or fg, bold = true })
+  hl("FzfLuaPointer", { fg = c.red })
+  hl("FzfLuaInfo", { fg = muted })
 end
 
 return M
