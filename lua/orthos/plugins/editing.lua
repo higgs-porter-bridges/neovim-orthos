@@ -60,6 +60,44 @@ return {
     commit = "664e752f4a219801265cc3fc18782b457b58c1e1",
     pin = true,
     cmd = { "Twilight", "TwilightEnable", "TwilightDisable" },
-    opts = {},
+    keys = {
+      { "<leader>tz", "<cmd>Twilight<CR>", desc = "Toggle scope dimming [Twilight]" },
+    },
+    opts = {
+      dimming = { alpha = 0.25 },
+      context = 10,
+      treesitter = true,
+      expand = { "function", "method", "table", "if_statement" },
+    },
+  },
+  {
+    "folke/zen-mode.nvim",
+    commit = "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
+    pin = true,
+    cmd = "ZenMode",
+    dependencies = { "folke/twilight.nvim" },
+    keys = {
+      { "<leader>z", "<cmd>ZenMode<CR>", desc = "Toggle Zen Mode" },
+    },
+    opts = {
+      window = {
+        backdrop = 0.92,
+        width = 110,
+        options = {
+          signcolumn = "no",
+          cursorline = false,
+        },
+      },
+      plugins = {
+        options = {
+          enabled = true,
+          ruler = false,
+          showcmd = false,
+          laststatus = 0,
+        },
+        twilight = { enabled = true },
+        gitsigns = { enabled = false },
+      },
+    },
   },
 }
