@@ -60,7 +60,7 @@ local function on_filetype(buf)
   end
 
   seen[lang] = true
-  require("orthos.prompt").confirm({
+  require("orthos.ui.prompt").confirm({
     title = " Treesitter ",
     message = ("Install parser '%s'?"):format(lang),
     on_yes = function()

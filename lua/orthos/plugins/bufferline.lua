@@ -13,7 +13,7 @@ return {
       { "<leader>bo", "<cmd>BufferLineCloseOthers<CR>", desc = "Close other buffers" },
     },
     config = function()
-      local theme = require("orthos.palette").get()
+      local theme = require("orthos.theme.palette").get()
       local c = theme.colors
       local fill_bg = theme.transparent and "NONE" or c.bg0
       local tab_bg = theme.transparent and "NONE" or c.bg0

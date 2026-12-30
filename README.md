@@ -58,7 +58,7 @@ Import `inputs.neovim-orthos.nixosModules.default`:
 
 ### Theming with themix
 
-When [themix](https://github.com/higgs-porter-bridges/themix) is enabled on the host, `programs.orthos` automatically reads `config.themix.resolved` (colors, bright ANSI overrides, and dark/light polarity) and generates `lua/orthos/theme_generated.lua`. You can also pass a theme explicitly via `programs.orthos.theme`, override tokens via `programs.orthos.colors`, or opt out with `programs.orthos.themix.enable = false`.
+When [themix](https://github.com/higgs-porter-bridges/themix) is enabled on the host, `programs.orthos` automatically reads `config.themix.resolved` (colors, bright ANSI overrides, and dark/light polarity) and generates `lua/orthos/theme/generated.lua`. You can also pass a theme explicitly via `programs.orthos.theme`, override tokens via `programs.orthos.colors`, or opt out with `programs.orthos.themix.enable = false`.
 
 ### Direct `lassulus/wrappers` usage
 

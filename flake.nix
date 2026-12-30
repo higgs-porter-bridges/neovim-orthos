@@ -164,24 +164,24 @@
             test -x ${standaloneCfg.programs.orthos.finalPackage}/bin/nvim
             test -L ${standaloneCfg.programs.orthos.finalPackage}/bin/vim
             test ! -e ${standaloneCfg.programs.orthos.finalPackage}/bin/vi
-            grep -q '\["transparent"\] = false' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
-            grep -q '\["accent"\] = "#ff00aa"' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
+            grep -q '\["transparent"\] = false' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["accent"\] = "#ff00aa"' ${standaloneCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
             touch $out
           '';
 
           module-themix = pkgs.runCommand "orthos-check-module-themix" { } ''
-            grep -q '\["name"\] = "tokyonight"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
-            grep -q '\["accent"\] = "#7aa2f7"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
-            grep -q '\["sel1"\] = "#292e42"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
-            grep -q '\["comment"\] = "#565f89"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme_generated.lua
+            grep -q '\["name"\] = "tokyonight"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["accent"\] = "#7aa2f7"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["sel1"\] = "#292e42"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["comment"\] = "#565f89"' ${themixCfg.programs.orthos.finalPackage.configDir}/lua/orthos/theme/generated.lua
             touch $out
           '';
 
           wrapper-apply = pkgs.runCommand "orthos-check-wrapper-apply" { } ''
             test -L ${wrapperApplied}/bin/vi
             test -L ${wrapperApplied}/bin/vim
-            grep -q '\["polarity"\] = "light"' ${wrapperApplied.configDir}/lua/orthos/theme_generated.lua
-            grep -q '\["accent"\] = "#2848a9"' ${wrapperApplied.configDir}/lua/orthos/theme_generated.lua
+            grep -q '\["polarity"\] = "light"' ${wrapperApplied.configDir}/lua/orthos/theme/generated.lua
+            grep -q '\["accent"\] = "#2848a9"' ${wrapperApplied.configDir}/lua/orthos/theme/generated.lua
             touch $out
           '';
         }

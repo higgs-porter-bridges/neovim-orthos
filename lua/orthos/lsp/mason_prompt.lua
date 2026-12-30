@@ -103,7 +103,7 @@ local function check_buffer(buf)
   end
 
   seen[entry.lsp] = true
-  require("orthos.prompt").confirm({
+  require("orthos.ui.prompt").confirm({
     title = " Mason LSP ",
     message = ("Install '%s' for %s?"):format(entry.lsp, ft),
     on_yes = function()

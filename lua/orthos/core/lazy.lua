@@ -2,6 +2,28 @@ local M = {}
 
 local LAZY_COMMIT = "bd97f99410c0297f142a22fed82620876ac78a49" -- v11.17.6
 
+local DISABLED_PLUGINS = {
+  "2html_plugin",
+  "getscript",
+  "getscriptPlugin",
+  "gzip",
+  "logipat",
+  "matchit",
+  "netrw",
+  "netrwPlugin",
+  "netrwSettings",
+  "netrwFileHandlers",
+  "rrhelper",
+  "tar",
+  "tarPlugin",
+  "tohtml",
+  "tutor",
+  "vimball",
+  "vimballPlugin",
+  "zip",
+  "zipPlugin",
+}
+
 local function read_file(path)
   local file = io.open(path, "rb")
   if not file then
@@ -29,7 +51,6 @@ local function resolve_lockfile(config_dir)
     return bundled
   end
 
-  -- Keep a writable mirror in stdpath("state") when config lives in the Nix store.
   local state_lock = vim.fn.stdpath("state") .. "/lazy-lock.json"
   local bundled_data = read_file(bundled)
   if bundled_data and read_file(state_lock) ~= bundled_data then
@@ -75,8 +96,8 @@ function M.setup()
   local site_dir = vim.fn.stdpath("data") .. "/site"
   vim.fn.mkdir(site_dir, "p")
 
-  local palette = require("orthos.palette").get()
-  local base_scheme = palette.polarity == "light" and "dayfox" or "carbonfox"
+  local theme = require("orthos.theme.palette").get()
+  local base_scheme = theme.polarity == "light" and "dayfox" or "carbonfox"
 
   require("lazy").setup({
     spec = {
@@ -96,27 +117,7 @@ function M.setup()
       rtp = {
         reset = true,
         paths = { config_dir, site_dir },
-        disabled_plugins = {
-          "2html_plugin",
-          "getscript",
-          "getscriptPlugin",
-          "gzip",
-          "logipat",
-          "matchit",
-          "netrw",
-          "netrwPlugin",
-          "netrwSettings",
-          "netrwFileHandlers",
-          "rrhelper",
-          "tar",
-          "tarPlugin",
-          "tohtml",
-          "tutor",
-          "vimball",
-          "vimballPlugin",
-          "zip",
-          "zipPlugin",
-        },
+        disabled_plugins = DISABLED_PLUGINS,
       },
     },
   })

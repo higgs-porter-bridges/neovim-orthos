@@ -19,7 +19,6 @@ local function show_next()
     return
   end
 
-  -- Don't interrupt insert, visual, command-line, or terminal modes.
   if vim.fn.mode(1):sub(1, 1) ~= "n" then
     vim.defer_fn(show_next, 250)
     return
@@ -66,12 +65,12 @@ local function show_next()
     return
   end
 
-  local lower = key:lower()
-  if lower == "y" then
+  local answer = key:lower()
+  if answer == "y" then
     if item.on_yes then
       item.on_yes()
     end
-  elseif lower == "n" then
+  elseif answer == "n" then
     if item.on_no then
       item.on_no()
     end

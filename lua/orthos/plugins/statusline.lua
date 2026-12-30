@@ -17,11 +17,9 @@ local function has_file()
 end
 
 local function file_icon()
-  local name = vim.fn.expand("%:t")
-  local ext = vim.fn.expand("%:e")
   local ok, devicons = pcall(require, "nvim-web-devicons")
   if ok then
-    local icon = devicons.get_icon(name, ext, { default = true })
+    local icon = devicons.get_icon(vim.fn.expand("%:t"), vim.fn.expand("%:e"), { default = true })
     if icon then
       return icon
     end
@@ -37,29 +35,26 @@ local function active_lsp()
   if #clients == 0 then
     return ""
   end
-  local names = {}
-  for _, client in ipairs(clients) do
-    table.insert(names, client.name)
-  end
-  return table.concat(names, ", ")
+  return table.concat(
+    vim.tbl_map(function(client)
+      return client.name
+    end, clients),
+    ", "
+  )
 end
 
 local function build_theme(theme)
   local c = theme.colors
   local bar_bg = theme.transparent and "NONE" or c.bg0
-  local section = { bg = bar_bg, fg = c.fg2 }
-  local mode_block = { a = section, b = section, c = section }
+  local active = { a = { bg = bar_bg, fg = c.fg2 }, b = { bg = bar_bg, fg = c.fg2 }, c = { bg = bar_bg, fg = c.fg2 } }
+  local inactive = { a = { bg = bar_bg, fg = c.muted }, b = { bg = bar_bg, fg = c.muted }, c = { bg = bar_bg, fg = c.muted } }
   return {
-    normal = mode_block,
-    insert = mode_block,
-    visual = mode_block,
-    replace = mode_block,
-    command = mode_block,
-    inactive = {
-      a = { bg = bar_bg, fg = c.muted },
-      b = { bg = bar_bg, fg = c.muted },
-      c = { bg = bar_bg, fg = c.muted },
-    },
+    normal = active,
+    insert = active,
+    visual = active,
+    replace = active,
+    command = active,
+    inactive = inactive,
   }
 end
 
@@ -70,12 +65,12 @@ return {
     pin = true,
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      local theme = require("orthos.palette").get()
+      local theme = require("orthos.theme.palette").get()
       local c = theme.colors
       local bar_bg = theme.transparent and "NONE" or c.bg0
       local pill_bg = c.surface or c.bg2
       local badge_fg = c.bg0 or c.background
-      local file_accent = c.red
+      local pad = { left = 1, right = 1 }
 
       local gap = {
         function()
@@ -91,9 +86,7 @@ return {
           globalstatus = true,
           section_separators = { left = "", right = "" },
           component_separators = { left = "", right = "" },
-          disabled_filetypes = {
-            statusline = { "ministarter" },
-          },
+          disabled_filetypes = { statusline = { "ministarter" } },
         },
         sections = {
           lualine_a = {
@@ -104,40 +97,30 @@ return {
               color = function()
                 return { bg = mode_accent(c), fg = badge_fg, gui = "bold" }
               end,
-              padding = { left = 1, right = 1 },
+              padding = pad,
             },
             {
               "mode",
               color = function()
                 return { bg = pill_bg, fg = mode_accent(c), gui = "bold" }
               end,
-              padding = { left = 1, right = 1 },
+              padding = pad,
             },
           },
           lualine_b = {
             gap,
-            {
-              file_icon,
-              cond = has_file,
-              color = { bg = file_accent, fg = badge_fg },
-              padding = { left = 1, right = 1 },
-            },
+            { file_icon, cond = has_file, color = { bg = c.red, fg = badge_fg }, padding = pad },
             {
               "filename",
               cond = has_file,
               path = 0,
               symbols = { modified = " ●", readonly = " ", unnamed = "" },
-              color = { bg = pill_bg, fg = file_accent },
-              padding = { left = 1, right = 1 },
+              color = { bg = pill_bg, fg = c.red },
+              padding = pad,
             },
           },
           lualine_c = {
-            {
-              "branch",
-              icon = "",
-              color = { bg = bar_bg, fg = c.secondary or c.fg2 },
-              padding = { left = 1, right = 1 },
-            },
+            { "branch", icon = "", color = { bg = bar_bg, fg = c.secondary or c.fg2 }, padding = pad },
             {
               "diff",
               colored = false,
@@ -152,11 +135,7 @@ return {
               symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " },
               color = { bg = bar_bg },
             },
-            {
-              active_lsp,
-              icon = " ",
-              color = { bg = bar_bg, fg = c.secondary or c.fg2 },
-            },
+            { active_lsp, icon = " ", color = { bg = bar_bg, fg = c.secondary or c.fg2 } },
           },
           lualine_y = {},
           lualine_z = {
@@ -165,13 +144,9 @@ return {
                 return ""
               end,
               color = { bg = c.green, fg = badge_fg },
-              padding = { left = 1, right = 1 },
+              padding = pad,
             },
-            {
-              "%l:%c",
-              color = { bg = pill_bg, fg = c.green },
-              padding = { left = 1, right = 1 },
-            },
+            { "%l:%c", color = { bg = pill_bg, fg = c.green }, padding = pad },
           },
         },
         inactive_sections = {

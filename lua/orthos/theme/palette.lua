@@ -1,6 +1,5 @@
 local M = {}
 
--- Default Carbonfox palette (2x darker background tones, matching themix/kiri).
 local default_theme = {
   name = "carbonfox",
   scheme = "carbonfox",
@@ -42,7 +41,7 @@ local default_theme = {
   bright = {},
 }
 
-local cached = nil
+local cached
 
 function M.get()
   if cached then
@@ -50,7 +49,7 @@ function M.get()
   end
 
   local theme = vim.deepcopy(default_theme)
-  local ok, generated = pcall(require, "orthos.theme_generated")
+  local ok, generated = pcall(require, "orthos.theme.generated")
   if ok and type(generated) == "table" then
     theme = vim.tbl_deep_extend("force", theme, generated)
   end

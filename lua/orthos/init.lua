@@ -1,9 +1,9 @@
 local M = {}
 
 function M.setup()
-  require("orthos.options").setup()
-  require("orthos.lazy").setup()
-  require("orthos.keymaps").setup()
+  require("orthos.core.options").setup()
+  require("orthos.core.lazy").setup()
+  require("orthos.core.keymaps").setup()
   require("orthos.lsp").setup()
 end
 

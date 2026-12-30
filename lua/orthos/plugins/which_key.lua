@@ -13,12 +13,8 @@ return {
     opts = {
       preset = "helix",
       delay = 350,
-      icons = {
-        mappings = true,
-      },
-      win = {
-        border = "rounded",
-      },
+      icons = { mappings = true },
+      win = { border = "rounded" },
       spec = {
         { "<leader>b", group = "Buffer" },
         { "<leader>f", group = "Find" },

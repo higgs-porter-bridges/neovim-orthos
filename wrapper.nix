@@ -60,17 +60,17 @@ let
     bright = resolvedBright;
   };
 
-  themeLua = pkgs.writeText "theme_generated.lua" ''
+  themeLua = pkgs.writeText "generated.lua" ''
     return ${lib.generators.toLua { } resolvedTheme}
   '';
 
   configDir = pkgs.runCommand "orthos-config" { } ''
-    mkdir -p $out/lua/orthos
+    mkdir -p $out/lua/orthos/theme
     cp ${./init.lua} $out/init.lua
     cp ${./lazy-lock.json} $out/lazy-lock.json
     cp -r ${./lua}/. $out/lua/
     chmod -R u+w $out
-    cp ${themeLua} $out/lua/orthos/theme_generated.lua
+    cp ${themeLua} $out/lua/orthos/theme/generated.lua
   '';
 
   corePackages = [

@@ -1,16 +1,14 @@
 local M = {}
 
 function M.setup()
-  local palette = require("orthos.palette").get()
+  local theme = require("orthos.theme.palette").get()
 
   vim.g.editorconfig = true
   vim.g.mapleader = " "
   vim.g.maplocalleader = ","
 
   vim.filetype.add({
-    extension = {
-      mdx = "markdown",
-    },
+    extension = { mdx = "markdown" },
   })
 
   local undodir = vim.fn.stdpath("state") .. "/undo"
@@ -21,7 +19,7 @@ function M.setup()
   local opts = {
     autoindent = true,
     autoread = true,
-    background = palette.polarity == "light" and "light" or "dark",
+    background = theme.polarity == "light" and "light" or "dark",
     backup = false,
     clipboard = "unnamedplus",
     cmdheight = 1,
@@ -65,8 +63,8 @@ function M.setup()
     writebackup = false,
   }
 
-  for option, value in pairs(opts) do
-    vim.opt[option] = value
+  for name, value in pairs(opts) do
+    vim.opt[name] = value
   end
 end
 
