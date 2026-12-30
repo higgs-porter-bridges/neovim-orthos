@@ -90,6 +90,7 @@ return {
         },
         sections = {
           lualine_a = {
+            gap,
             {
               function()
                 return ""
@@ -147,6 +148,7 @@ return {
               padding = pad,
             },
             { "%l:%c", color = { bg = pill_bg, fg = c.green }, padding = pad },
+            gap,
           },
         },
         inactive_sections = {

@@ -3,7 +3,7 @@ return {
     "nvim-tree/nvim-tree.lua",
     commit = "12d3a7d657a188177cba6009ce9537401b75c1c6",
     pin = true,
-    cmd = { "NvimTreeToggle", "NvimTreeFocus", "NvimTreeFindFile" },
+    cmd = { "NvimTreeToggle", "NvimTreeOpen", "NvimTreeClose", "NvimTreeFocus", "NvimTreeFindFile" },
     dependencies = { "nvim-tree/nvim-web-devicons" },
     keys = {
       { "<C-n>", "<cmd>NvimTreeToggle<CR>", desc = "Toggle file tree" },
