@@ -8,12 +8,7 @@ let
 
   defaultColors = import ./colors.nix;
 
-  normalizeHex =
-    hex:
-    let
-      raw = lib.removePrefix "#" hex;
-    in
-    "#${raw}";
+  normalizeHex = hex: "#${lib.removePrefix "#" hex}";
 
   themeAttr = if config.theme != null then config.theme else { };
   themeColors = lib.mapAttrs (_: normalizeHex) (themeAttr.colors or { });
@@ -21,39 +16,35 @@ let
   userColors = lib.mapAttrs (_: normalizeHex) config.colors;
   userBright = lib.mapAttrs (_: normalizeHex) config.bright;
 
-  mergedExplicitColors = themeColors // userColors;
+  explicitColors = themeColors // userColors;
 
-  resolvedColors =
-    let
-      merged = defaultColors // mergedExplicitColors;
-      pick =
-        primary: fallback: defaultVal:
-        mergedExplicitColors.${primary} or (mergedExplicitColors.${fallback} or defaultVal);
-    in
-    merged
-    // {
-      bg0 = pick "bg0" "background" defaultColors.bg0;
-      bg1 = pick "bg1" "background" defaultColors.bg1;
-      bg2 = pick "bg2" "surface" defaultColors.bg2;
-      bg3 = pick "bg3" "hover" defaultColors.bg3;
-      bg4 = pick "bg4" "border" defaultColors.bg4;
-      fg0 = pick "fg0" "foreground" defaultColors.fg0;
-      fg1 = pick "fg1" "foreground" defaultColors.fg1;
-      fg2 = pick "fg2" "secondary" defaultColors.fg2;
-      fg3 = pick "fg3" "muted" defaultColors.fg3;
-      sel0 = pick "sel0" "selection" defaultColors.sel0;
-      sel1 = pick "sel1" "hover" defaultColors.sel1;
-      comment = pick "comment" "muted" defaultColors.comment;
-      background = pick "background" "bg1" defaultColors.background;
-      foreground = pick "foreground" "fg1" defaultColors.foreground;
-      surface = pick "surface" "bg2" defaultColors.surface;
-      hover = pick "hover" "bg3" defaultColors.hover;
-      border = pick "border" "bg4" defaultColors.border;
-      secondary = pick "secondary" "fg2" defaultColors.secondary;
-      muted = pick "muted" "fg3" defaultColors.muted;
-      selection = pick "selection" "sel0" defaultColors.selection;
-      accent = pick "accent" "blue" defaultColors.accent;
-    };
+  pick =
+    primary: fallback: defaultVal:
+    explicitColors.${primary} or (explicitColors.${fallback} or defaultVal);
+
+  resolvedColors = (defaultColors // explicitColors) // {
+    bg0 = pick "bg0" "background" defaultColors.bg0;
+    bg1 = pick "bg1" "background" defaultColors.bg1;
+    bg2 = pick "bg2" "surface" defaultColors.bg2;
+    bg3 = pick "bg3" "hover" defaultColors.bg3;
+    bg4 = pick "bg4" "border" defaultColors.bg4;
+    fg0 = pick "fg0" "foreground" defaultColors.fg0;
+    fg1 = pick "fg1" "foreground" defaultColors.fg1;
+    fg2 = pick "fg2" "secondary" defaultColors.fg2;
+    fg3 = pick "fg3" "muted" defaultColors.fg3;
+    sel0 = pick "sel0" "selection" defaultColors.sel0;
+    sel1 = pick "sel1" "hover" defaultColors.sel1;
+    comment = pick "comment" "muted" defaultColors.comment;
+    background = pick "background" "bg1" defaultColors.background;
+    foreground = pick "foreground" "fg1" defaultColors.foreground;
+    surface = pick "surface" "bg2" defaultColors.surface;
+    hover = pick "hover" "bg3" defaultColors.hover;
+    border = pick "border" "bg4" defaultColors.border;
+    secondary = pick "secondary" "fg2" defaultColors.secondary;
+    muted = pick "muted" "fg3" defaultColors.muted;
+    selection = pick "selection" "sel0" defaultColors.selection;
+    accent = pick "accent" "blue" defaultColors.accent;
+  };
 
   resolvedBright = themeBright // userBright;
 
@@ -82,18 +73,17 @@ let
     cp ${themeLua} $out/lua/orthos/theme_generated.lua
   '';
 
-  tsParsersDir = pkgs.symlinkJoin {
-    name = "orthos-treesitter-parsers";
-    paths = map (
-      lang: pkgs.vimPlugins.nvim-treesitter.grammarPlugins.${lang}
-    ) config.treesitterLanguages;
-  };
-
   corePackages = [
     pkgs.git
+    pkgs.fzf
     pkgs.ripgrep
     pkgs.fd
     pkgs.tree-sitter
+    pkgs.gcc
+    pkgs.curl
+    pkgs.gnutar
+    pkgs.gzip
+    pkgs.unzip
   ]
   ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.wl-clipboard-rs
@@ -160,60 +150,24 @@ in
       description = "`NVIM_APPNAME` used to isolate data, state, and cache directories.";
     };
 
-    includeNativeLibs = lib.mkOption {
+    includeBlinkFuzzyLib = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = ''
-        Provide Nix-built treesitter parsers, `blink.cmp` fuzzy matcher, and
-        `telescope-fzf-native` shared library via environment variables so
-        locked lazy.nvim plugins require no runtime compilation on NixOS.
-      '';
-    };
-
-    treesitterLanguages = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [
-        "bash"
-        "c"
-        "cpp"
-        "haskell"
-        "json"
-        "lua"
-        "markdown"
-        "markdown_inline"
-        "nix"
-        "odin"
-        "python"
-        "query"
-        "regex"
-        "rust"
-        "vim"
-        "vimdoc"
-        "yaml"
-      ];
-      description = "Treesitter grammar names bundled from nixpkgs when `includeNativeLibs` is true.";
+      description = "Provide Nix-built `libblink_cmp_fuzzy.so` for `blink.cmp` so no prebuilt binary download is needed.";
     };
 
     lspPackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
-      default = [
-        pkgs.basedpyright
-        pkgs.nil
-      ];
-      defaultText = lib.literalExpression "[ pkgs.basedpyright pkgs.nil ]";
-      description = "Language server packages added to the wrapped Neovim PATH.";
+      default = [ pkgs.nil ];
+      defaultText = lib.literalExpression "[ pkgs.nil ]";
+      description = "Language server packages bundled in PATH out of the box (other LSPs install on demand via Mason).";
     };
 
     formatterPackages = lib.mkOption {
       type = lib.types.listOf lib.types.package;
-      default = [
-        pkgs.ruff
-        pkgs.alejandra
-        pkgs.ormolu
-        pkgs.haskellPackages.cabal-fmt
-      ];
-      defaultText = lib.literalExpression "[ pkgs.ruff pkgs.alejandra pkgs.ormolu pkgs.haskellPackages.cabal-fmt ]";
-      description = "Formatter packages added to the wrapped Neovim PATH.";
+      default = [ pkgs.nixfmt ];
+      defaultText = lib.literalExpression "[ pkgs.nixfmt ]";
+      description = "Formatter packages bundled in PATH out of the box.";
     };
   };
 
@@ -226,10 +180,8 @@ in
       NVIM_APPNAME = lib.mkDefault config.appName;
       ORTHOS_CONFIG_DIR = "${configDir}";
     }
-    // lib.optionalAttrs config.includeNativeLibs {
-      ORTHOS_TS_PARSERS = "${tsParsersDir}";
+    // lib.optionalAttrs config.includeBlinkFuzzyLib {
       ORTHOS_BLINK_FUZZY_LIB = "${pkgs.vimPlugins.blink-cmp}/target/release/libblink_cmp_fuzzy.so";
-      ORTHOS_FZF_LIB = "${pkgs.vimPlugins.telescope-fzf-native-nvim}/build/libfzf.so";
     };
 
     extraPackages = corePackages ++ config.lspPackages ++ config.formatterPackages;
@@ -241,13 +193,11 @@ in
     '';
 
     passthru = {
-      inherit configDir tsParsersDir;
+      inherit configDir;
       colors = resolvedColors;
       theme = resolvedTheme;
     };
 
-    meta = {
-      platforms = lib.platforms.unix;
-    };
+    meta.platforms = lib.platforms.unix;
   };
 }

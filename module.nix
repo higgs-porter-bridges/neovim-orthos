@@ -29,7 +29,7 @@ let
           vimAlias
           viAlias
           appName
-          includeNativeLibs
+          includeBlinkFuzzyLib
           extraPackages
           ;
       }
@@ -114,10 +114,10 @@ in
       description = "`NVIM_APPNAME` used to isolate data, state, and cache directories.";
     };
 
-    includeNativeLibs = lib.mkOption {
+    includeBlinkFuzzyLib = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Bundle Nix-built treesitter parsers and native plugin libraries.";
+      description = "Provide Nix-built `libblink_cmp_fuzzy.so` for `blink.cmp`.";
     };
 
     defaultEditor = lib.mkOption {

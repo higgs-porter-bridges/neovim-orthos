@@ -5,9 +5,10 @@ Pure Lua Neovim configuration managed with [lazy.nvim](https://github.com/folke/
 ## What's in it
 
 - **Plugin management:** `lazy.nvim` pinned to a fixed commit; every plugin spec carries an explicit `commit` SHA + `pin = true`, mirrored in `lazy-lock.json` with auto-update checks disabled.
-- **LSP & formatting:** Native Neovim `vim.lsp.config` (`basedpyright`, `nil`), `blink.cmp` + `friendly-snippets`, and `conform.nvim` (`ruff`, `alejandra`, `ormolu`, `cabal-fmt`).
-- **Navigation & git:** `oil.nvim`, `telescope.nvim` (+ `telescope-fzf-native.nvim`), `grug-far.nvim`, `gitsigns.nvim`, `diffview.nvim`.
-- **UI & editing:** `nightfox.nvim` (Carbonfox/Dayfox driven by `themix`), `lualine.nvim`, `noice.nvim`, `markview.nvim`, `nvim-treesitter`, `rainbow-delimiters.nvim`, `twilight.nvim`, `mini.{cursorword,starter,trailspace}`.
+- **LSP & formatting:** Native Neovim `vim.lsp.config` with `nil` + `nixfmt` (auto-format on save) out of the box via the flake, plus `mason.nvim` / `mason-lspconfig.nvim` with an interactive floating popup (`y`/`n`/dismiss) to install missing LSPs on demand.
+- **Treesitter:** `nvim-treesitter` (`main` branch) with the same interactive floating popup to install missing language parsers on demand instead of pre-bundling them.
+- **Navigation & git:** `oil.nvim`, `fzf-lua` (backed by system `fzf`), `grug-far.nvim`, `gitsigns.nvim`, `diffview.nvim`.
+- **UI & editing:** `nightfox.nvim` (Carbonfox/Dayfox driven by `themix`), `blink.cmp` + `friendly-snippets`, `lualine.nvim`, `rainbow-delimiters.nvim`, `twilight.nvim`, `mini.{cursorword,starter,trailspace}`.
 
 ## Try it
 
